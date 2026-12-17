@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2433ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IA do Kiko">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Sessão de IA do Kiko</title>
+<style>:root{padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);padding:0}</style>
+</head>
+<body>
+
+<meta name="claude:search" content="Guia interativo de uma sessão de 4 horas para aprender inteligência artificial do zero, feito para o celular. Mostra uma etapa por vez, com cronômetro, caixinhas de progresso salvas, botões para copiar pedidos e levar ao Claude, demonstrações animadas e um estacionamento de ideias. Parece um app de treino ou curso guiado, voltado a quem tem TDAH.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0c24);--card:light-dark(#ffffff,#141a46);--line:light-dark(#e3e5f2,#262d66);
+--ink:light-dark(#0d0f2b,#f2f3ff);--soft:light-dark(#555a7a,#aeb3dd);
+--co:#2433ff;--co2:light-dark(#2433ff,#6d79ff);--sp:#ff5a1f;--sp2:light-dark(#d9430b,#ff7a45);
+--tint:light-dark(#eef0ff,#1b2260);--ok:light-dark(#0a8a52,#3ad68f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sp);outline-offset:2px}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:640px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,9vw,50px);font-weight:850}
+h2{font-size:clamp(26px,7vw,34px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:750}
+p{margin:0 0 12px}
+
+/* HOME */
+#home{height:100%;display:flex;flex-direction:column;gap:14px;background:var(--co);color:#fff;position:relative;overflow:hidden;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
+#home>*{position:relative;max-width:560px;width:100%;margin-inline:auto}
+.hrow{display:flex;align-items:flex-start;gap:10px}
+.hrow>div{flex:1}
+.hrow small{color:#c9ceff;font-weight:600;font-size:14px}
+#home h1{font-size:clamp(28px,8vw,40px)}
+.ib.inv{background:#ffffff1f;border-color:#ffffff40;color:#fff}
+.ringbox{flex:1;display:grid;place-items:center;min-height:0}
+.ringbox .r{position:relative;height:min(100%,62vw,300px);aspect-ratio:1}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringbox b{font-size:clamp(40px,12vw,60px);font-stretch:115%;font-weight:900;line-height:1}
+.ringbox span{font-size:13px;color:#dfe2ff}
+#ringfg{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.bolt{position:absolute!important;right:-50px;top:40px;width:240px!important;opacity:.1;pointer-events:none}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:16px;background:var(--sp);color:#fff;font-weight:800;font-size:19px;font-stretch:110%;box-shadow:0 6px 0 #b8380a;transition:transform .12s}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #b8380a}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{position:relative;text-align:left;padding:10px 10px 14px;border-radius:14px;border:2px solid #ffffff30;background:#ffffff14;color:#fff;overflow:hidden;transition:transform .15s}
+.tile:active{transform:scale(.96)}
+.tile .n{display:block;font-weight:900;font-size:22px;font-stretch:115%;line-height:1}
+.tile b{display:block;font-size:13.5px;line-height:1.2;margin-top:4px}
+.tile i{position:absolute;left:0;bottom:0;height:4px;background:var(--sp)}
+.tile.cur{border-color:#fff;background:#ffffff26}
+.tile.done{background:#fff;color:var(--co);border-color:#fff}
+.tip{color:var(--soft);font-size:14px;margin-top:6px}
+#home .tip{color:#c9ceff;text-align:center;margin:0;font-size:13px}
+/* SECTION */
+#sec{height:100%;display:flex;flex-direction:column}
+.top{flex:none;background:var(--bg);padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.top .row{display:flex;align-items:center;gap:8px}
+.top .ib{width:42px;height:42px}
+.top .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);display:grid;place-content:center;flex:none}
+.top .tt{flex:1;font-weight:800;font-stretch:108%;font-size:16px;line-height:1.15}
+.top .tt small{display:block;font-weight:500;color:var(--soft);font-size:13px;font-stretch:100%}
+.timer{min-height:42px;padding:0 10px;font-size:15px;border-radius:12px;border:2px solid var(--co2);background:transparent;color:var(--co2);font-weight:800;font-variant-numeric:tabular-nums;flex:none}
+.timer.run{background:var(--co2);color:#fff}
+.timer.end{background:var(--sp);border-color:var(--sp);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.seg{display:flex;gap:4px;margin-top:10px}
+.seg i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.seg i.on{background:var(--co2)}.seg i.now{background:var(--sp)}
+.stage{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-block:22px 28px;touch-action:pan-y}
+.card{animation:in .35s cubic-bezier(.2,.8,.2,1)}
+.card.back{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(40px)}}
+@keyframes inb{from{opacity:0;transform:translateX(-40px)}}
+.kind{display:inline-block;font-size:13px;font-weight:800;padding:5px 10px;border-radius:99px;background:var(--tint);color:var(--co2);margin-bottom:12px}
+.kind.do{background:var(--sp);color:#fff}
+.kind.go2{background:var(--ok);color:#fff}
+.lead{font-size:18px}
+.box{border:2px solid var(--line);border-radius:18px;padding:16px;background:var(--card);margin:14px 0}
+.box.hot{border-color:var(--sp)}
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.clean li{padding-left:22px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:3px;background:var(--sp)}
+details{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px}
+summary{font-weight:700;color:var(--co2);min-height:44px;display:flex;align-items:center;cursor:pointer}
+
+/* tasks */
+.task{border:2px solid var(--line);border-radius:18px;background:var(--card);padding:14px;margin-bottom:12px;transition:border-color .2s,background .2s}
+.task.ok{border-color:var(--ok)}
+.task .hd{display:flex;gap:12px;align-items:flex-start}
+.chk{width:34px;height:34px;flex:none;border-radius:10px;border:2.5px solid var(--soft);background:transparent;display:grid;place-content:center;margin-top:-3px;transition:all .2s;position:relative}
+.chk::after{content:"";position:absolute;inset:-6px}
+.task.ok .chk{background:var(--ok);border-color:var(--ok);animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.chk svg{opacity:0}.task.ok .chk svg{opacity:1}
+.task .tx{flex:1}
+.task .tx b{display:block;font-stretch:105%}
+.task.ok .tx b{text-decoration:line-through;text-decoration-color:var(--ok)}
+.pr{margin-top:12px;background:var(--tint);border-radius:12px;padding:12px;font-size:15.5px;line-height:1.5}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--co2);background:var(--co2);color:#fff;font-weight:750;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--co2)}
+.btn.cp{background:var(--sp);border-color:var(--sp)}
+
+/* footer */
+.foot{flex:none;background:var(--bg);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+.foot .wrap{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.foot .ib{width:58px;height:58px}
+.hint{text-align:center;font-size:12px;color:var(--soft);margin-top:6px}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:40;background:#0008;display:flex;align-items:flex-end}
+.sheet .in{width:100%;background:var(--bg);border-radius:22px 22px 0 0;padding-block:20px calc(20px + env(safe-area-inset-bottom,0px));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+textarea,input[type=text]{width:100%;font-size:16px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px}
+textarea{min-height:150px;resize:vertical}
+
+/* demos */
+.pred .sent{font-size:22px;font-weight:750;font-stretch:108%;line-height:1.25;margin-bottom:14px}
+.pred .blank{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--sp);color:var(--sp2)}
+.bar{display:grid;grid-template-columns:7.5em 1fr 3em;gap:10px;align-items:center;margin:8px 0;font-weight:650}
+.bar .t{height:26px;border-radius:8px;background:var(--tint);overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;background:var(--co2);border-radius:8px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar:first-of-type .t i{background:var(--sp)}
+.bar span{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.tabs button.on{border-color:var(--co2);background:var(--co2);color:#fff}
+.cofe{display:grid;gap:10px}
+.cf{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:16px;border:2px dashed var(--line);background:var(--card);width:100%}
+.cf .L{width:52px;height:52px;border-radius:14px;background:var(--tint);color:var(--co2);font-weight:900;font-size:26px;font-stretch:115%;display:grid;place-content:center;transition:all .25s}
+.cf.on{border-style:solid;border-color:var(--co2)}
+.cf.on .L{background:var(--co2);color:#fff;transform:rotate(-6deg)}
+.cf small{display:block;color:var(--soft);font-size:14px}
+.cf q{display:block;quotes:none;margin-top:4px;font-weight:600}
+.cf:not(.on) q{color:var(--soft);font-weight:500;font-style:italic}
+.built{margin-top:14px}
+.built .pr span{border-radius:4px;padding:0 2px}.built .pr span:last-child{background:light-dark(#ffe1d4,#4a2214);animation:hl .6s}
+@keyframes hl{from{background:var(--sp);color:#fff}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs .box{margin:0}
+.vs .bad{border-color:light-dark(#f3b9a6,#6b2d18)}
+.vs .good{border-color:var(--ok)}
+.vs h3{font-size:16px;margin-bottom:8px}
+.pill3{display:grid;gap:10px;margin:14px 0}
+.p3{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;padding:12px;border-radius:16px;background:var(--tint)}
+.p3 .i{width:48px;height:48px;border-radius:12px;background:var(--co2);color:#fff;display:grid;place-content:center;font-weight:900;font-size:20px}
+.flow{position:relative;margin:16px 0;display:grid;gap:10px}
+.fl{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+.fl .d{width:40px;height:40px;border-radius:50%;background:var(--co2);color:#fff;display:grid;place-content:center;font-weight:900}
+.fl.you{border-color:var(--sp)}.fl.you .d{background:var(--sp)}
+.quiz button.op{display:block;width:100%;text-align:left;min-height:52px;padding:12px 14px;margin:8px 0;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:650;transition:all .2s}
+.quiz button.r{border-color:var(--ok);background:light-dark(#e3f7ee,#0f3a28)}
+.quiz button.w{border-color:var(--sp);opacity:.75}
+.why{margin-top:10px;font-weight:600}
+.pick{display:grid;gap:12px}
+.pk{text-align:left;width:100%;padding:16px;border-radius:18px;border:2px solid var(--line);background:var(--card);transition:all .2s}
+.pk.on{border-color:var(--sp);box-shadow:0 0 0 3px light-dark(#ffd9c9,#5a2512)}
+.pk .tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--sp);color:#fff;margin-left:6px;vertical-align:2px}
+.pk small{display:block;color:var(--soft);margin-top:4px}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.fc{perspective:700px;height:150px;border:0;background:none;padding:0}
+.fc .f{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.on .f{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;border-radius:16px;display:grid;place-content:center;padding:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.fc .a{background:var(--co2);color:#fff;font-weight:850;font-size:21px;font-stretch:110%}
+.fc .b{background:var(--card);border:2px solid var(--co2);transform:rotateY(180deg);font-size:14px;line-height:1.4}
+.pause{text-align:center}
+.pring{width:min(64vw,240px);aspect-ratio:1;margin:10px auto 16px;position:relative}
+.pring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pring b{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(40px,12vw,56px);font-weight:900;font-stretch:115%;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{min-height:44px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:650}
+.chips button.on{background:var(--sp);border-color:var(--sp);color:#fff}
+.rows{display:grid;gap:8px;margin:12px 0}
+.rw{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px;border-radius:14px;background:var(--tint);align-items:start}
+.rw b.k{min-width:5.5em;color:var(--co2)}
+.toast{line-height:1.35;position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;animation:up .25s;max-width:90vw;text-align:center}
+.party{position:fixed;inset:0;z-index:45;display:grid;place-content:center;text-align:center;background:var(--co);color:#fff;padding:24px}
+.party h1{margin:12px 0}
+.party .go{margin-top:22px}
+.spark{position:fixed;width:10px;height:10px;border-radius:2px;top:50%;left:50%;z-index:46;pointer-events:none;animation:fly 1.1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+a{color:var(--co2)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+
+<div id="home" class="g" hidden>
+  <svg class="bolt" viewBox="0 0 100 160" aria-hidden="true"><path d="M60 0 10 92h34l-12 68 58-100H55z" fill="#fff"/></svg>
+  <div class="hrow">
+    <div><small>Sessão de IA · 4 horas</small><h1>Kiko, bora destravar a IA?</h1></div>
+    <button class="ib inv" id="idea2" aria-label="Estacionar ideia"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg></button>
+    <button class="ib inv fsb" id="fs" aria-label="Tela cheia"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="ringbox"><div class="r">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff2e" stroke-width="12"/><circle id="ringfg" cx="60" cy="60" r="52" fill="none" stroke="#ff5a1f" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+    <div class="c"><b id="pctbig">0%</b><span id="pctsub">da sessão concluída</span></div>
+  </div></div>
+  <div class="mini" id="tiles"></div>
+  <button class="go" id="cont">Começar <svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12h13m-5-6 6 6-6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <p class="tip">Progresso salvo neste aparelho. Pode fechar e voltar.</p>
+</div>
+
+<div id="sec" hidden>
+  <header class="top g"><div class="wrap">
+    <div class="row">
+      <button class="ib" id="back" aria-label="Voltar ao início"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="tt" id="stitle"></div>
+      <button class="ib fsb" id="fs2" aria-label="Tela cheia"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ib" id="idea" aria-label="Estacionar ideia"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg></button>
+      <button class="timer" id="timer"></button>
+    </div>
+    <div class="seg" id="seg"></div>
+  </div></header>
+  <main class="stage g"><div class="wrap" id="stage"></div></main>
+  <div class="foot g"><div class="wrap">
+    <button class="ib" id="prev" aria-label="Etapa anterior"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="go" id="next">Próximo</button>
+  </div><p class="hint">Deslize para os lados para trocar de etapa</p></div>
+</div>
+
+
+
+<script>
+{
+const COPY='<svg width="16" height="16" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M5 15V5a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>';
+const TICK='<svg width="18" height="18" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const S=[
+{id:'p',n:'0',t:'Preparo',sub:'Monte a bancada',min:10,steps:[
+ {k:'learn',h:'Bora, Kiko.',body:`<p class="lead">Em 4 horas você vai entender o que é IA, aprender a pedir as coisas do jeito certo e montar um <b>assistente que faz orçamento de obra elétrica com você</b>.</p><p>Não substitui meses de prática. Mas te dá o mapa e o primeiro projeto, que é justamente o que mais trava quem começa.</p><div class="box hot"><b>Como funciona no celular:</b> toque em <b>Copiar</b>, abra o Claude, cole e mande. Depois volte aqui. O guia lembra onde você parou.</div>`},
+ {k:'do',h:'Monte a bancada',min:5,tasks:[
+  {b:'Baixe o app do Claude e crie sua conta grátis',d:'Leva 2 minutos, só com seu e-mail. É a IA que você vai usar hoje.',link:true},
+  {b:'Silencie o resto',d:'Ative o modo Foco ou Não Perturbe. Só ficam abertos o Claude e este guia.'},
+  {b:'Água e lanche do lado',d:'Na sua frente, não na cozinha.'},
+  {b:'Caderno e caneta',d:'Para anotar o que aprender. Escrever à mão ajuda a guardar.'}]},
+ {k:'learn',h:'Feito pro seu jeito de focar',body:`<p>Este guia foi montado para quem tem TDAH e entra em hiperfoco quando o assunto pega. As regras usam isso a seu favor:</p><ul class="clean"><li><b>Fazer primeiro, ler depois.</b> Cada hora começa com uma Largada de 2 minutos.</li><li><b>Marque o que fez.</b> Cada caixinha é uma pequena vitória.</li><li><b>Veio outra ideia?</b> Toque em <b>Estacionar ideia</b>, anote em uma linha e volte.</li><li><b>Use o cronômetro</b> lá em cima. Quando acabar, termine a frase e faça a pausa.</li><li><b>Entediou ou travou?</b> Pule para a próxima etapa. Nas Horas 1 a 3 pode. A Hora 4 é sagrada.</li><li><b>Hiperfoco com proteção:</b> se pegar fogo, pode esticar, mas bebe água e levanta a cada hora.</li></ul>`},
+ {k:'learn',h:'Por que o Claude hoje',body:`<p>Escolha uma IA e fique nela as 4 horas. Trocar no meio só gasta tempo. Use o <b>Claude grátis</b>: o ChatGPT grátis deixa enviar só 3 arquivos por dia, e você vai mandar vários.</p><div class="rows"><div class="rw"><b class="k">Claude</b><span>Cria arquivos, até 5 Projetos, memória, voz e busca. Cota renova a cada 5 horas.</span></div><div class="rw"><b class="k">ChatGPT</b><span>Texto ilimitado, mas só 3 arquivos por dia. Bom reserva se a cota do Claude acabar.</span></div><div class="rw"><b class="k">Gemini</b><span>Bom para criar imagem e conversar por voz.</span></div></div><details><summary>Privacidade</summary><p>No ChatGPT grátis, as conversas treinam a IA, a não ser que você desligue isso nas configurações. Em qualquer IA, dê uma olhada nas configurações de privacidade.</p></details><p class="tip">Planos e limites conferidos em dezembro de 2026. Mudam rápido.</p>`},
+ {k:'goal',h:'Sua largada',body:`<p>Duas respostas rápidas. Elas guiam o seu projeto na Hora 4.</p>`}
+]},
+{id:'h1',n:'1',t:'O que é IA',sub:'Como ela funciona por dentro',min:50,steps:[
+ {k:'do',h:'Largada',lg:1,min:2,tasks:[{b:'Antes de ler, mande isso pro Claude',p:'Em 3 frases, o que é inteligência artificial? Use um exemplo de bar.'}]},
+ {k:'learn',h:'Ficha técnica x bartender',vis:'drink',body:`<p><b>Programa normal</b> é a ficha técnica de um drink: alguém escreveu cada passo, e o computador só obedece.</p><p><b>IA</b> é o bartender com anos de balcão. Nenhuma ficha ensinou que aquele cliente quer menos doce. Ele aprendeu vendo milhares de clientes. A IA aprende assim: vendo milhões de exemplos até achar o padrão sozinha.</p>`},
+ {k:'pred',h:'O truque: adivinhar a próxima palavra',body:`<p>Claude e ChatGPT são <b>LLMs</b>, modelos grandes de linguagem. Leram uma quantidade enorme de textos e fazem uma coisa muito bem: <b>adivinhar a próxima palavra</b>. Toque e veja.</p>`,after:`<p>Ela faz isso palavra por palavra, muito rápido. Por isso escreve, resume e explica. Os pedacinhos que ela lê se chamam <b>tokens</b>: "eletricista" pode virar "eletric" + "ista". Limites de uso são contados em tokens.</p>`},
+ {k:'learn',h:'Como ela aprendeu',body:`<div class="pill3"><div class="p3"><div class="i">1</div><div><b>Pré-treino</b><br>Leu bilhões de textos e aprendeu a adivinhar a próxima palavra. Aqui aprende idioma, fatos e raciocínio.</div></div><div class="p3"><div class="i">2</div><div><b>Ajuste fino</b><br>Pessoas ensinaram a ser útil e seguir instruções, como um ajudante de obra que aprende com o eletricista mais experiente.</div></div><div class="p3"><div class="i">3</div><div><b>Uso</b><br>Agora responde você com base em tudo isso. O "cérebro" pronto se chama <b>modelo</b>.</div></div></div>`},
+ {k:'learn',h:'O que mudou de 2024 pra cá',body:`<p>A IA deixou de ser só um chat que responde. Virou ajudante que trabalha:</p><div class="pill3"><div class="p3"><div class="i">?</div><div><b>Pensa antes de responder</b><br>Em problema difícil, rascunha o raciocínio antes, como fazer a conta no papel. Use para conta, plano e problema com etapas.</div></div><div class="p3"><div class="i">→</div><div><b>Age (agentes)</b><br>Em vez de explicar, faz: pesquisa em vários sites, monta planilha, preenche documento.</div></div><div class="p3"><div class="i">+</div><div><b>Conhece suas coisas</b><br>Memória guarda suas preferências. Conectores ligam a IA ao seu e-mail, agenda e Drive.</div></div></div>`},
+ {k:'learn',h:'Onde ela manda bem e onde erra',body:`<div class="vs"><div class="box good"><h3>Manda bem</h3><ul class="clean"><li>Escrever e reescrever</li><li>Resumir coisa longa</li><li>Explicar do jeito que você pedir</li><li>Organizar planos</li></ul></div><div class="box bad"><h3>Cuidado</h3><ul class="clean"><li>Inventa fatos com confiança (<b>alucinação</b>)</li><li>Conta grande de cabeça</li><li>Notícia recente sem busca</li><li>Cálculo e segurança elétrica</li></ul></div></div><div class="box hot"><b>Regra de ouro:</b> a IA é um ajudante rápido e esperto, mas às vezes chuta. Você é o eletricista responsável. Você confere.</div>`},
+ {k:'quiz',h:'Teste rápido',q:'A IA te passou a bitola de um cabo com toda a confiança. O que você faz?',o:['Uso direto, ela sabe mais','Confiro na NBR 5410 e na tabela do fabricante','Pergunto de novo até ela concordar comigo'],a:1,why:'Ela pode alucinar com a mesma confiança de quando acerta. Norma e segurança elétrica, quem confere é você.'},
+ {k:'do',h:'Faça agora',min:20,tasks:[
+  {b:'Explicação simples',p:'Me explica o que é inteligência artificial como se eu tivesse 10 anos.'},
+  {b:'Do seu mundo',p:'Agora explica de novo usando um exemplo de bar e outro de instalação elétrica.'},
+  {b:'Teste o limite',p:'Qual foi o resultado do jogo de ontem do Flamengo?',d:'Veja se ela sabe, se busca na internet ou se inventa.'},
+  {b:'Deixe ela te testar',p:'Me faça 5 perguntas para testar se eu entendi o que é IA. Uma por vez, e me corrige depois de cada resposta.'}]},
+ {k:'pause',min:10}
+]},
+{id:'h2',n:'2',t:'Pedir bem',sub:'A habilidade número 1',min:50,steps:[
+ {k:'do',h:'Largada',lg:1,min:2,tasks:[{b:'Mande só isso e veja a resposta genérica',p:'faz um orçamento',d:'Em 50 minutos você vai saber pedir muito melhor.'}]},
+ {k:'learn',h:'Resposta boa vem de pedido bom',body:`<p class="lead">O pedido que você escreve pra IA se chama <b>prompt</b>.</p><p>Pense num ajudante muito inteligente que chegou hoje e não sabe nada sobre você. Se você diz só "faz um orçamento", ele chuta. Se explica quem você é, o objetivo e como quer a resposta, ele acerta de primeira.</p>`},
+ {k:'cofe',h:'A receita C.O.F.E.',body:`<p>Toque em cada letra e veja o pedido se montar.</p>`},
+ {k:'learn',h:'Ruim x bom',body:`<div class="vs"><div class="box bad"><h3>Ruim</h3><p>Escreve uma mensagem pro síndico.</p></div><div class="box good"><h3>Bom</h3><p>Sou eletricista, faço obras para condomínios no Rio. Preciso convencer o síndico a trocar o quadro antigo, que desarma toda semana. WhatsApp de até 8 linhas, 3 motivos em tópicos, tom respeitoso.</p></div></div><p>30 segundos a mais pra escrever. Resposta 10 vezes melhor.</p>`},
+ {k:'learn',h:'5 truques que fazem diferença',body:`<div class="pill3"><div class="p3"><div class="i">1</div><div><b>Dê um papel</b><br>"Aja como um especialista em orçamento de obra."</div></div><div class="p3"><div class="i">2</div><div><b>Peça perguntas antes</b><br>"Antes de responder, me faça as perguntas que você precisa." O truque mais forte pra iniciante.</div></div><div class="p3"><div class="i">3</div><div><b>Converse, não desista</b><br>A primeira resposta é rascunho. "Encurta." "Mais simples." "Outro exemplo."</div></div><div class="p3"><div class="i">4</div><div><b>Passo a passo</b><br>"Uma etapa por vez, e espera eu dizer próximo."</div></div><div class="p3"><div class="i">5</div><div><b>Mande revisar</b><br>"Revise sua resposta e aponte o que pode estar errado."</div></div></div>`},
+ {k:'learn',h:'Erros de iniciante',body:`<div class="rows"><div class="rw"><b class="k">Erro</b><span>Usar como Google, com 3 palavras. <b>Faça:</b> escreva como um áudio pra um amigo.</span></div><div class="rw"><b class="k">Erro</b><span>Aceitar a primeira resposta. <b>Faça:</b> peça ajustes.</span></div><div class="rw"><b class="k">Erro</b><span>Uma conversa com mil assuntos. <b>Faça:</b> mudou de tema, conversa nova. Economiza a cota.</span></div><div class="rw"><b class="k">Erro</b><span>Confiar em número sem conferir. <b>Faça:</b> peça a fonte.</span></div></div><div class="box hot"><b>Trabalho na prefeitura:</b> nunca cole nomes, CPF, placas, endereços ou ocorrências reais numa IA pessoal. Pergunte se a prefeitura tem regra sobre IA. Para treinar, invente exemplos. E nunca cole senha ou número de cartão.</div>`},
+ {k:'do',h:'Faça agora',min:30,tasks:[
+  {b:'Ruim x bom de verdade',d:'Descreva um serviço real que você fez ou vai fazer, usando C.O.F.E. Compare com a resposta da Largada.'},
+  {b:'Truque das perguntas',p:'Trabalho no centro de operações da prefeitura e também faço obras elétricas para condomínios. Quero usar IA nos dois trabalhos. Antes de me dar qualquer dica, me faça 5 perguntas sobre minha rotina.'},
+  {b:'Professor particular',p:"Aja como um professor paciente. Quero entender o que é um token. Me explica em 3 etapas, com exemplos de bar, e espera eu dizer 'próximo' antes de seguir."},
+  {b:'Guarde o melhor pedido',d:'Anote no caderno o pedido que deu a melhor resposta. É seu modelo.'}]},
+ {k:'pause',min:10}
+]},
+{id:'h3',n:'3',t:'Ferramentas',sub:'O que dá pra fazer hoje',min:50,steps:[
+ {k:'do',h:'Largada',lg:1,min:2,tasks:[{b:'Tire uma foto de qualquer coisa na sua frente',d:'Envie pro Claude pelo botão de anexar e pergunte o que ela vê.'}]},
+ {k:'learn',h:'O mapa das ferramentas',body:`<p>Pra começar, domine uma só: o assistente de conversa. O resto vem depois.</p><div class="rows"><div class="rw"><b class="k">Conversa</b><span>Escrever, explicar, planejar, criar arquivo. <i>Claude, ChatGPT, Gemini</i></span></div><div class="rw"><b class="k">Pesquisa</b><span>Lê dezenas de sites e entrega relatório com fontes. <i>Pesquisa aprofundada, Perplexity</i></span></div><div class="rw"><b class="k">Imagem</b><span>Cria e edita imagem a partir de texto. <i>ChatGPT Images, Nano Banana</i></span></div><div class="rw"><b class="k">Voz</b><span>Conversar falando, transcrever áudio. <i>Modo de voz, Gemini Live</i></span></div><div class="rw"><b class="k">Código</b><span>A IA escreve e roda programa. <i>Claude Code, Codex (pagos)</i></span></div><div class="rw"><b class="k">Automação</b><span>Apps fazendo tarefa sozinhos. <i>Zapier, Make, n8n</i></span></div></div><p class="tip">Nomes e preços mudam rápido. Quem sabe pedir bem aprende qualquer uma.</p>`},
+ {k:'learn',h:'O que o Claude já faz no seu celular',body:`<ul class="clean"><li><b>Lê arquivos:</b> PDF, planilha, foto. Resume e tira os números.</li><li><b>Vê imagens:</b> etiqueta, nota de material, painel da moto.</li><li><b>Cria arquivos:</b> planilha, documento, apresentação. Já no grátis.</li><li><b>Busca na internet</b> com links.</li><li><b>Modo de voz:</b> conversa como numa ligação. Ótimo quando cansar de digitar.</li><li><b>Projetos:</b> guardam instruções e arquivos de um assunto.</li></ul><details><summary>Palavras que você vai ouvir</summary><div class="rows"><div class="rw"><b class="k">Agente</b><span>IA que executa tarefas em vários passos</span></div><div class="rw"><b class="k">API</b><span>A porta dos fundos pra programas conversarem com a IA</span></div><div class="rw"><b class="k">Contexto</b><span>Quanto texto ela segura na cabeça numa conversa</span></div><div class="rw"><b class="k">Multimodal</b><span>Entende texto, imagem, áudio e arquivo</span></div></div></details>`},
+ {k:'do',h:'Faça agora',min:35,tasks:[
+  {b:'Ler um arquivo',d:'Envie um PDF de catálogo de material elétrico ou o manual da sua moto.',p:'Resume em 5 tópicos simples e me diz o que eu deveria prestar atenção.'},
+  {b:'Ver uma imagem',d:'Foto da etiqueta de um equipamento, de uma nota de material ou do painel da moto. A IA pode errar: segurança elétrica se confere no local.'},
+  {b:'Criar um arquivo',p:'Monte uma planilha de orçamento de obra elétrica com as colunas item, quantidade, unidade, preço unitário e total, mais linhas de mão de obra, margem e total geral.',d:'Abra e teste com números de um serviço real.'},
+  {b:'Buscar com fontes',p:'Como eletricistas e prestadores de serviço para condomínio estão usando IA para fazer orçamento e conseguir clientes? Me dê links.',d:'Abra pelo menos um link e confira.'}]},
+ {k:'pause',min:10}
+]},
+{id:'h4',n:'4',t:'Seu projeto',sub:'Assistente de orçamentos',min:45,steps:[
+ {k:'do',h:'Largada',lg:1,min:2,tasks:[{b:'Crie o Projeto agora, vazio mesmo',d:'No Claude: Projetos, novo projeto, nome "Orçamentos Kiko". O grátis permite até 5.'}]},
+ {k:'pick',h:'Escolha seu projeto',body:`<p>Recomendo o A: é o que pode virar dinheiro já no próximo orçamento.</p>`},
+ {k:'learn',h:'Como o assistente trabalha com você',vis:'flow',body:`<p>A IA organiza e escreve. Você confere o que é técnico. Juntos, vocês fecham proposta mais rápido e com cara mais profissional.</p>`},
+ {k:'proj',h:'Mão na massa'},
+ {k:'learn',h:'Antes de mandar pro cliente',body:`<div class="box hot"><b>Importante:</b> quantidade de material, bitola de cabo, disjuntor e preço quem confere é você, pela NBR 5410 e pelos preços do seu fornecedor. Ela pode errar conta e norma.</div><ul class="clean"><li><b>Travou?</b> Copie o erro ou a dúvida e cole no Claude: "Deu isso aqui, o que eu faço?"</li><li><b>Termine.</b> Projeto simples pronto vale mais que projeto grande pela metade.</li><li><b>Salve</b> o que fez: o Projeto fica no Claude, e vale um print da melhor proposta.</li></ul>`}
+]},
+{id:'f',n:'5',t:'Fechamento',sub:'Pra não esquecer amanhã',min:15,steps:[
+ {k:'do',h:'Fixe o que aprendeu',min:10,tasks:[
+  {b:'Explique em voz alta, em 1 minuto, o projeto que você fez'},
+  {b:'Escreva 3 tarefas da semana em que vai usar IA'},
+  {b:'Marque na agenda 15 minutos para amanhã',d:'Mesmo horário, uma tarefa só: usar o assistente num serviço real. Com TDAH, o que não vai pra agenda some.'},
+  {b:'Releia suas ideias estacionadas',d:'Escolha uma pra semana e deixe o resto lá.'}]},
+ {k:'flip',h:'Explique de cabeça, depois vire',body:`<p>Toque em cada palavra só depois de tentar explicar.</p>`},
+ {k:'learn',h:'Seus próximos 30 dias',body:`<p>15 minutos por dia bastam. Quem usa IA todo dia por um mês fica muito à frente de quem assistiu cem vídeos.</p><div class="pill3"><div class="p3"><div class="i">1</div><div><b>Usar todo dia</b><br>Uma tarefa real: um orçamento, uma mensagem pro síndico, um modelo de relatório.</div></div><div class="p3"><div class="i">2</div><div><b>Afiar o assistente</b><br>3 orçamentos reais, uma regra nova a cada um.</div></div><div class="p3"><div class="i">3</div><div><b>Testar algo novo</b><br>Ditar no modo de voz as anotações da obra e pedir um resumo.</div></div><div class="p3"><div class="i">4</div><div><b>Gerar dinheiro</b><br>Mandar a um síndico uma proposta feita com o assistente e anotar o tempo economizado.</div></div></div><details><summary>Pra continuar aprendendo</summary><ul class="clean"><li>"Domine a IA com Gemini", do Google com a Santander Open Academy. Grátis, em português, cerca de 2 horas, com certificado.</li><li>"IA Para Todos", da StartSe com a IBM. Grátis, em português, pouco mais de 3 horas.</li><li>Andrej Karpathy no YouTube: "How I use LLMs". Em inglês, com legenda automática.</li></ul></details>`},
+ {k:'learn',h:'Proteja você e sua família',body:`<p>A mesma tecnologia copia voz e rosto de pessoas reais. Golpes com voz clonada estão crescendo no Brasil.</p><div class="pill3"><div class="p3"><div class="i">1</div><div><b>Palavra de segurança</b><br>Combine com a família uma palavra secreta pra confirmar pedido de dinheiro por áudio.</div></div><div class="p3"><div class="i">2</div><div><b>Outro canal</b><br>Pedido urgente de Pix, mesmo com a voz certa? Desligue e ligue pro número que você já tem.</div></div><div class="p3"><div class="i">3</div><div><b>Urgência é sinal</b><br>Ninguém de confiança exige pagamento em 5 minutos. Nunca passe código de SMS.</div></div></div>`},
+ {k:'learn',h:'Cuide de você',body:`<ul class="clean"><li>Bebe água a cada pausa e come algo de verdade.</li><li>Não mistura com álcool, energético ou outras substâncias.</li><li>Dorme depois. É no sono que o cérebro guarda o que aprendeu.</li><li>Peito apertado, coração muito acelerado, calor excessivo, falta de ar ou confusão: para tudo e procura ajuda. <b>SAMU 192</b>.</li></ul>`}
+]}
+];
+
+const PROJ={
+A:{t:'A. Assistente de orçamentos',d:'Monta orçamento, proposta e mensagem pro síndico do seu jeito.',tasks:[
+ {b:'Peça as instruções do assistente',p:'Sou eletricista e faço obras e orçamentos para condomínios no Rio. Quero um assistente que me ajude a montar orçamentos. Me faça perguntas sobre como eu trabalho: como cobro mão de obra, como levanto material, margem, prazo, forma de pagamento e como gosto de apresentar a proposta. No final, escreva as instruções completas para esse assistente.'},
+ {b:'Responda com seus números reais',d:'Quanto cobra, como calcula, o que costuma esquecer.'},
+ {b:'Cole as instruções no Projeto',d:'Em Orçamentos Kiko, campo de instruções. Anexe um orçamento antigo como modelo, sem nome e contato do cliente.'},
+ {b:'Teste com um serviço real',p:'Troca do quadro de distribuição do bloco B, 12 circuitos, prazo de 3 dias. Monte o orçamento e a proposta para o síndico.',d:'Troque pelos dados de um serviço seu. Use dentro do Projeto.'},
+ {b:'Peça a mensagem e a revisão',p:'Escreva a mensagem de WhatsApp para enviar essa proposta. Depois me diga o que eu posso ter esquecido nesse orçamento.'},
+ {b:'Acrescente uma regra',d:'Algo saiu errado? Volte nas instruções e escreva uma regra. Exemplo: "Sempre separe material e mão de obra."'}]},
+B:{t:'B. Sua página de eletricista',d:'Site de uma página com serviços e botão de WhatsApp.',tasks:[
+ {b:'Peça a página',p:'Quero uma página de internet simples para divulgar meu trabalho de eletricista para condomínios no Rio. Me faça perguntas sobre o que deve ter nela e depois crie a página completa, num arquivo só.'},
+ {b:'Responda as perguntas',d:'Nome de trabalho, serviços (manutenção, troca de quadro, iluminação de áreas comuns, orçamento), bairros, WhatsApp, cores.'},
+ {b:'Ajuste um detalhe por vez',d:'"Aumenta o título", "coloca botão de WhatsApp", "acrescenta uma seção para síndicos".'},
+ {b:'Coloque no ar',p:'Como eu coloco essa página no ar de graça? Me explica passo a passo, como pra iniciante.'}]},
+C:{t:'C. Ajudante de relatórios',d:'Modelo para relatório de ocorrência mais rápido e claro.',tasks:[
+ {b:'Só exemplos inventados',d:'Nada de nome, CPF, placa, endereço ou ocorrência real.'},
+ {b:'Peça o modelo',p:'Trabalho analisando ocorrências num centro de operações de prefeitura. Crie um modelo de relatório de ocorrência claro e objetivo, com os campos que um gestor precisa ler primeiro.'},
+ {b:'Teste com caso inventado',p:'Árvore caída bloqueando uma rua, sem feridos, equipe acionada às 14h. Escreva o relatório em duas versões: uma de 3 linhas para mensagem rápida e uma completa.'},
+ {b:'Salve num Projeto',d:'Para usar sempre que precisar.'}]}
+};
+
+const PRED=[
+ {s:'Desce uma caipirinha bem',w:[['gelada',62],['forte',21],['doce',11],['caprichada',6]]},
+ {s:'O disjuntor desarmou porque o circuito está',w:[['sobrecarregado',58],['em curto',27],['velho',10],['molhado',5]]},
+ {s:'Minha moto não liga porque a bateria está',w:[['descarregada',71],['fraca',18],['velha',8],['solta',3]]}];
+const COFE=[
+ ['C','Contexto','Quem você é e a situação','Sou eletricista e faço obras para condomínios no Rio.'],
+ ['O','Objetivo','O que você quer no final','Preciso convencer o síndico a trocar o quadro elétrico, que é antigo e desarma toda semana.'],
+ ['F','Formato','Como quer a resposta','Escreva uma mensagem de WhatsApp de até 8 linhas, com 3 motivos em tópicos.'],
+ ['E','Estilo','Como deve soar','Tom respeitoso e direto, sem termo técnico difícil.']];
+const GLOS=[['IA','Programa que aprendeu vendo exemplos, em vez de seguir regras escritas.'],['Modelo','O cérebro pronto depois do treino.'],['LLM','Modelo grande de linguagem. Adivinha a próxima palavra.'],['Token','Pedacinho de palavra. Limites são contados em tokens.'],['Prompt','O pedido que você escreve pra IA.'],['Alucinação','Quando ela inventa algo com confiança.'],['Raciocínio','Modo que pensa antes de responder.'],['Agente','IA que executa tarefas em vários passos.'],['Conector','Liga a IA aos seus apps: e-mail, agenda, Drive.']];
+const GOALS=['Montar orçamento','Proposta pro síndico','Levantar material','Relatório da prefeitura'];
+
+/* state */
+const KEY='kiko-ia-v1';
+let st={done:{},pos:{},vis:{},sec:null,park:'',goal:'',pains:[],proj:'A',cofe:0,timers:{},quiz:{},flip:{}};
+const load=o=>{if(o&&typeof o==='object')st=Object.assign(st,o)};
+try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tasksOf=(sec,i,step)=>step.k==='proj'?PROJ[st.proj].tasks:(step.tasks||[]);
+const tkey=(sec,i,j,step)=>sec.id+'.'+i+(step.k==='proj'?'.'+st.proj:'')+'.'+j;
+
+function secProgress(sec){
+ let tot=0,ok=0;
+ sec.steps.forEach((step,i)=>{
+  const t=tasksOf(sec,i,step);
+  if(t.length){t.forEach((_,j)=>{tot++;if(st.done[tkey(sec,i,j,step)])ok++})}
+  else{tot++;if(st.vis[sec.id+'.'+i])ok++}
+ });
+ return tot?ok/tot:0;
+}
+
+/* HOME */
+function home(){
+ $('#sec').hidden=true;$('#home').hidden=false;
+ const ps=S.map(secProgress);
+ const weights=S.map(s=>s.min),W=weights.reduce((a,b)=>a+b,0);
+ const all=ps.reduce((a,p,i)=>a+p*weights[i],0)/W;
+ const pct=Math.round(all*100);
+ $('#pctbig').textContent=pct+'%';
+ requestAnimationFrame(()=>$('#ringfg').style.strokeDashoffset=326.7*(1-all));
+ const cur=ps.findIndex(p=>p<1);
+ $('#cont').firstChild.textContent=pct===0?'Começar ':pct===100?'Rever a sessão ':'Continuar: '+S[Math.max(cur,0)].t+' ';
+ $('#cont').onclick=()=>open(S[Math.max(cur,0)].id);
+ $('#tiles').innerHTML=S.map((s,i)=>{const p=ps[i];return `<button class="tile ${p>=1?'done':''} ${i===cur?'cur':''}" data-s="${s.id}"><span class="n">${p>=1?'✓':s.n}</span><b>${s.t}</b><i style="width:${Math.round(p*100)}%"></i></button>`}).join('');
+ document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>open(b.dataset.s));
+}
+
+/* SECTION */
+let cur=null,idx=0,dir=1;
+function open(id){
+ cur=S.find(s=>s.id===id);if(!cur)return home();
+ st.sec=id;idx=Math.min(st.pos[id]||0,cur.steps.length-1);dir=1;save();
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ $('#home').hidden=true;$('#sec').hidden=false;render();
+}
+function render(){
+ const s=cur,step=s.steps[idx];
+ st.pos[s.id]=idx;st.vis[s.id+'.'+idx]=1;save();
+ $('#stitle').innerHTML=`${esc(s.t)}<small>Etapa ${idx+1} de ${s.steps.length}</small>`;
+ $('#seg').innerHTML=s.steps.map((_,i)=>`<i class="${i<idx?'on':i===idx?'now':''}"></i>`).join('');
+ $('#stage').innerHTML=`<div class="card ${dir<0?'back':''}">${view(s,idx,step)}</div>`;
+ wire(s,idx,step);
+ $('#prev').style.visibility=idx?'visible':'hidden';
+ $('#next').textContent=idx===s.steps.length-1?'Concluir '+(s.id==='f'?'a sessão':s.id==='p'?'o preparo':'a hora'):'Próximo';
+ tick();$('#stage').parentNode.scrollTop=0;
+}
+const taskHTML=(t,key)=>`<div class="task ${st.done[key]?'ok':''}" data-k="${key}"><div class="hd"><button class="chk" aria-label="Marcar como feito" data-chk="${key}">${TICK}</button><div class="tx"><b>${esc(t.b)}</b>${t.d?`<span>${esc(t.d)}</span>`:''}</div></div>${t.p?`<div class="pr">${esc(t.p)}</div><div class="acts"><button class="btn cp" data-cp="${esc(t.p)}">${COPY} Copiar</button><a class="btn ghost" href="https://claude.ai/new">Abrir Claude</a></div>`:t.link?`<div class="acts"><a class="btn ghost" href="https://claude.ai/download">Baixar o Claude</a></div>`:''}</div>`;
+
+function view(s,i,step){
+ const tag=(c,t)=>`<span class="kind ${c}">${t}</span>`;
+ switch(step.k){
+ case 'learn':return `${tag('','Entender')}<h2>${step.h}</h2>${step.vis?vis(step.vis):''}${step.body}`;
+ case 'do':return `${tag(step.lg?'go2':'do',step.lg?'Largada · 2 min':'Faça agora · '+step.min+' min')}<h2>${step.h}</h2>${step.tasks.map((t,j)=>taskHTML(t,tkey(s,i,j,step))).join('')}`;
+ case 'proj':{const P=PROJ[st.proj];return `${tag('do','Faça agora · 40 min')}<h2>${P.t}</h2><p>${P.d} <a href="#" id="chg">Trocar projeto</a></p>${P.tasks.map((t,j)=>taskHTML(t,tkey(s,i,j,step))).join('')}`}
+ case 'quiz':{const a=st.quiz[s.id+i];return `${tag('','Teste rápido')}<h2>${step.h}</h2><div class="quiz"><p class="lead"><b>${step.q}</b></p>${step.o.map((o,j)=>`<button class="op ${a!=null?(j===step.a?'r':j===a?'w':''):''}" data-q="${j}">${o}</button>`).join('')}${a!=null?`<p class="why">${a===step.a?'Isso!':'Quase.'} ${step.why}</p>`:''}</div>`}
+ case 'pred':return `${tag('','Ver funcionando')}<h2>${step.h}</h2>${step.body}<div class="box pred"><div class="tabs">${PRED.map((p,j)=>`<button data-pt="${j}" class="${j===0?'on':''}">${['Bar','Obra','Moto'][j]}</button>`).join('')}</div><div id="pv"></div><button class="btn" id="pgo">Ver o que a IA prevê</button></div>${step.after}`;
+ case 'cofe':{const n=st.cofe||0;return `${tag('','Montar')}<h2>${step.h}</h2>${step.body}<div class="cofe">${COFE.map((c,j)=>`<button class="cf ${j<n?'on':''}" data-cf="${j}"><span class="L">${c[0]}</span><span><b>${c[1]}</b><small>${c[2]}</small><q>${j<n?c[3]:'toque pra preencher'}</q></span></button>`).join('')}</div><div class="built">${n?`<div class="pr">${COFE.slice(0,n).map(c=>`<span>${c[3]}</span>`).join(' ')}</div>`:''}${n===4?`<div class="acts"><button class="btn cp" data-cp="${esc(COFE.map(c=>c[3]).join(' '))}">${COPY} Copiar pedido completo</button><a class="btn ghost" href="https://claude.ai/new">Abrir Claude</a></div>`:''}</div>`}
+ case 'pick':return `${tag('','Decidir')}<h2>${step.h}</h2>${step.body}<div class="pick">${Object.entries(PROJ).map(([k,p])=>`<button class="pk ${st.proj===k?'on':''}" data-pk="${k}"><b>${p.t}</b>${k==='A'?'<span class="tag">Recomendado</span>':''}<small>${p.d}</small></button>`).join('')}</div>`;
+ case 'flip':return `${tag('','Revisar')}<h2>${step.h}</h2>${step.body}<div class="flips">${GLOS.map((g,j)=>`<button class="fc ${st.flip[j]?'on':''}" data-fc="${j}" aria-label="${g[0]}"><span class="f"><span class="a">${g[0]}</span><span class="b">${g[1]}</span></span></button>`).join('')}</div>`;
+ case 'goal':return `${tag('do','Faça agora · 2 min')}<h2>${step.h}</h2>${step.body}<label for="goal"><b>Ao final destas 4 horas, quero conseguir…</b></label><textarea id="goal" style="min-height:90px;margin:8px 0 18px" placeholder="Ex.: fazer meus orçamentos em metade do tempo">${esc(st.goal)}</textarea><b>O que mais toma seu tempo hoje?</b><div class="chips">${GOALS.map(g=>`<button data-gl="${esc(g)}" class="${st.pains.includes(g)?'on':''}">${g}</button>`).join('')}</div>`;
+ case 'pause':return `<div class="pause">${tag('go2','Pausa')}<h2>Pausa de ${step.min} minutos</h2><div class="pring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--tint)" stroke-width="10"/><circle id="pfg" cx="60" cy="60" r="52" fill="none" stroke="var(--ok)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><b id="pt">${step.min}:00</b></div><button class="btn" id="pst" style="margin:0 auto 18px">Começar a pausa</button><ul class="clean" style="text-align:left"><li>Levante e ande um pouco.</li><li>Beba água.</li><li>Nada de rede social. Seu cérebro guarda o que aprendeu justamente agora.</li></ul></div>`;
+ }
+}
+
+function vis(k){
+ if(k==='drink')return `<div class="box" style="padding:12px"><svg viewBox="0 0 340 170" width="100%" role="img" aria-label="Ficha técnica com passos fixos levando a um copo, comparada com muitos clientes formando um padrão">
+ <text x="80" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--soft)">Programa normal</text>
+ <rect x="22" y="30" width="116" height="104" rx="10" fill="var(--tint)" stroke="var(--co2)" stroke-width="2"/>
+ ${[0,1,2,3].map(j=>`<circle cx="40" cy="${52+j*22}" r="7" fill="var(--co2)"/><text x="40" y="${56+j*22}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${j+1}</text><rect x="54" y="${48+j*22}" width="${70-j*9}" height="8" rx="4" fill="var(--co2)" opacity=".45"/>`).join('')}
+ <path d="M80 140v12" stroke="var(--soft)" stroke-width="2"/><text x="80" y="166" text-anchor="middle" font-size="11" fill="var(--soft)">sempre igual</text>
+ <text x="258" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--soft)">IA</text>
+ ${Array.from({length:24},(_,j)=>{const x=190+(j%6)*14,y=36+Math.floor(j/6)*14;return `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--co2)" opacity="${.35+((j*7)%5)/10}"/>`}).join('')}
+ <path d="M220 96 Q240 112 258 122 M262 96 Q262 110 258 122 M296 96 Q276 112 258 122" stroke="var(--co2)" stroke-width="2" fill="none" opacity=".6"/>
+ <circle cx="258" cy="136" r="16" fill="var(--sp)"/><circle cx="258" cy="136" r="24" fill="none" stroke="var(--sp)" stroke-width="2" opacity=".4"/>
+ <text x="258" y="166" text-anchor="middle" font-size="11" fill="var(--soft)">milhares de exemplos viram padrão</text></svg></div>`;
+ if(k==='flow'){const F=[['Você descreve o serviço',0],['A IA monta orçamento e proposta',0],['Você confere material, norma e preço',1],['A IA escreve a mensagem pro síndico',0],['Você envia e fecha',1]];return `<div class="flow">${F.map((f,j)=>`<div class="fl ${f[1]?'you':''}"><span class="d">${j+1}</span><span><b>${f[0]}</b></span></div>`).join('')}</div><p class="tip"><span style="color:var(--sp2);font-weight:800">Laranja</span> é você. Azul é a IA.</p>`}
+ return '';
+}
+
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+function copy(txt){
+ const ok=()=>toast('Copiado. Agora cole no Claude.');
+ const fb=()=>{const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Segure o texto pra copiar')}a.remove()};
+ try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}
+}
+function burst(n=26){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=['#ff5a1f','#ffffff','#ffd23f','#6d79ff'];for(let i=0;i<n;i++){const d=document.createElement('i');d.className='spark';const a=Math.random()*6.28,r=120+Math.random()*180;d.style.setProperty('--x',Math.cos(a)*r+'px');d.style.setProperty('--y',Math.sin(a)*r+'px');d.style.background=cs[i%4];document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}}
+
+function wire(s,i,step){
+ const root=$('#stage');
+ root.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>{const k=b.dataset.chk;st.done[k]=!st.done[k];save();b.closest('.task').classList.toggle('ok',!!st.done[k]);if(st.done[k]){if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}const all=tasksOf(s,i,step).every((_,j)=>st.done[tkey(s,i,j,step)]);if(all){burst(18);toast('Etapa concluída!')}}});
+ root.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copy(b.dataset.cp));
+ root.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{st.quiz[s.id+i]=+b.dataset.q;save();render();if(+b.dataset.q===step.a)burst(16)});
+ root.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{st.proj=b.dataset.pk;save();render()});
+ root.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{const j=b.dataset.fc;st.flip[j]=!st.flip[j];save();b.classList.toggle('on')});
+ root.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{const j=+b.dataset.cf;st.cofe=Math.max(st.cofe||0,j+1);save();render();if(st.cofe===4)burst(16)});
+ root.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>{const g=b.dataset.gl;st.pains=st.pains.includes(g)?st.pains.filter(x=>x!==g):[...st.pains,g];save();b.classList.toggle('on')});
+ const goal=$('#goal');if(goal)goal.oninput=()=>{st.goal=goal.value;save()};
+ const chg=$('#chg');if(chg)chg.onclick=e=>{e.preventDefault();idx=s.steps.findIndex(x=>x.k==='pick');dir=-1;render()};
+ if(step.k==='pred'){let pi=0;const show=go=>{const p=PRED[pi];$('#pv').innerHTML=`<div class="sent">${p.s} <span class="blank">${go?p.w[0][0]:'___'}</span></div>${p.w.map(w=>`<div class="bar"><b>${w[0]}</b><span class="t"><i data-w="${w[1]}"></i></span><span>${go?w[1]+'%':''}</span></div>`).join('')}`;if(go)requestAnimationFrame(()=>requestAnimationFrame(()=>$('#pv').querySelectorAll('i').forEach(x=>x.style.width=x.dataset.w+'%')))};show(0);
+  $('#pgo').onclick=()=>show(1);
+  root.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{pi=+b.dataset.pt;root.querySelectorAll('[data-pt]').forEach(x=>x.classList.toggle('on',x===b));show(0)})}
+ if(step.k==='pause'){const k='pause.'+s.id;const btn=$('#pst');const upd=()=>{const T=st.timers[k];if(!T||!$('#pt'))return;const left=Math.max(0,T.end-Date.now()),tot=step.min*60000;const m=Math.floor(left/60000),sc=Math.floor(left%60000/1000);$('#pt').textContent=m+':'+String(sc).padStart(2,'0');$('#pfg').style.strokeDashoffset=326.7*(1-left/tot);if(left<=0){btn.textContent='Pausa feita. Bora!';btn.disabled=true}};
+  btn.onclick=()=>{st.timers[k]={end:Date.now()+step.min*60000};save();btn.textContent='Pausa rolando…'};
+  if(st.timers[k])btn.textContent='Pausa rolando…';pauseUpd=upd;upd()}else pauseUpd=null;
+}
+let pauseUpd=null;
+
+/* block timer */
+function tick(){
+ const b=$('#timer');if(!cur||$('#sec').hidden)return;
+ const T=st.timers[cur.id]||{left:cur.min*60000,run:false};
+ let left=T.run?T.end-Date.now():T.left;
+ if(T.run&&left<=0&&!T.rang){T.rang=1;st.timers[cur.id]=T;save();toast('Tempo! Termine a frase e faça a pausa.')}
+ left=Math.max(0,left);
+ const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+ b.textContent=(T.run?'❚❚ ':'▶ ')+m+':'+String(s).padStart(2,'0');
+ b.className='timer'+(T.run?(left<=0?' end':' run'):'');
+ b.setAttribute('aria-label',T.run?'Pausar cronômetro':'Iniciar cronômetro do bloco');
+ if(pauseUpd)pauseUpd();
+}
+$('#timer').onclick=()=>{const T=st.timers[cur.id]||{left:cur.min*60000,run:false};
+ if(T.run){T.left=Math.max(0,T.end-Date.now());T.run=false}else{if(T.left<=0)T.left=cur.min*60000;T.end=Date.now()+T.left;T.run=true;T.rang=0}
+ st.timers[cur.id]=T;save();tick()};
+setInterval(tick,1000);
+
+function party(){
+ const last=cur.id==='f';
+ const d=document.createElement('div');d.className='party';
+ d.innerHTML=`<svg width="70" height="70" viewBox="0 0 100 160" style="margin:0 auto"><path d="M60 0 10 92h34l-12 68 58-100H55z" fill="#ff5a1f"/></svg><h1>${last?'Sessão concluída, Kiko!':cur.t+': feito!'}</h1><p style="color:#dfe2ff;font-size:18px">${last?'Agora é usar 15 minutos por dia. Amanhã tem orçamento pra fazer.':'Bebe uma água. A próxima etapa te espera.'}</p><button class="go">${last?'Ver meu progresso':'Voltar ao início'}</button>`;
+ document.body.appendChild(d);burst(40);
+ d.querySelector('.go').onclick=()=>{d.remove();location.hash='';home()};
+}
+
+$('#next').onclick=()=>{if(idx<cur.steps.length-1){idx++;dir=1;render()}else party()};
+$('#prev').onclick=()=>{if(idx>0){idx--;dir=-1;render()}};
+$('#back').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);home()};
+addEventListener('keydown',e=>{if($('#sec').hidden||/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});
+
+/* parking */
+const openPark=()=>{
+ const d=document.createElement('div');d.className='sheet';
+ d.innerHTML=`<div class="in g"><div class="wrap"><h2>Estacionamento de ideias</h2><p>Anote em uma linha e volte pro que estava fazendo. Ela fica guardada aqui.</p><textarea id="park" placeholder="Ex.: pesquisar IA que lê planta baixa">${esc(st.park)}</textarea><div class="acts"><button class="btn" id="pk-ok">Guardar e voltar</button></div></div></div>`;
+ document.body.appendChild(d);const t=d.querySelector('#park');setTimeout(()=>t.focus(),300);
+ t.oninput=()=>{st.park=t.value;save()};
+ const close=()=>d.remove();d.querySelector('#pk-ok').onclick=()=>{close();toast('Ideia estacionada.')};
+ d.onclick=e=>{if(e.target===d)close()};
+};
+$('#idea').onclick=openPark;$('#idea2').onclick=openPark;
+/* fullscreen */
+{const de=document.documentElement;
+const go=()=>{const can=document.fullscreenEnabled||document.webkitFullscreenEnabled;if(!can){toast('Seu celular não libera tela cheia aqui dentro. O guia funciona igual.');return}
+ try{const on=document.fullscreenElement||document.webkitFullscreenElement;const pr=on?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(de.requestFullscreen||de.webkitRequestFullscreen).call(de);if(pr&&pr.catch)pr.catch(()=>toast('Seu celular não libera tela cheia aqui dentro. O guia funciona igual.'))}catch(e){toast('Seu celular não libera tela cheia aqui dentro. O guia funciona igual.')}};
+document.querySelectorAll('.fsb').forEach(b=>{b.onclick=go;if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)b.hidden=true});}
+/* swipe */
+{let x0=null,y0=0;const st0=document.querySelector('.stage');st0.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});st0.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dy)<45){if(e.target.closest('textarea,.tabs'))return;dx<0?$('#next').click():$('#prev').click()}},{passive:true})}
+
+const route=()=>{const h=location.hash.slice(1);if(S.some(s=>s.id===h))open(h);else home()};
+addEventListener('hashchange',route);
+const start=d=>{if(d&&Object.keys(d).length)load(d);route()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+<script>
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
